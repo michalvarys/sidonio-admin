@@ -1,0 +1,5 @@
+{
+  "name": "sidonio",
+  "interface": {"displayName": "Sidonio"},
+  "plugins": [{"name": "sidonio-admin", "source": {"source": "local", "path": "./plugins/sidonio-admin"}}]
+}

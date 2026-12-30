@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sidonio-admin",
+  "version": "0.1.1",
+  "description": "České postupy pro obsluhu a správu Sidonio v prohlížeči.",
+  "author": {
+    "name": "Sidonio"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Sidonio Admin",
+        "shortDescription": "Správa poboček a pokladny",
+        "longDescription": "Pomáhá v přihlášeném prohlížeči s objednávkami, pokladnou, ceníky, dostupností produktů, slevami, reporty a nastavením poboček.",
+        "developerName": "Sidonio",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Najdi dnešní objednávku podle čísla účtenky.",
+          "Zkontroluj výjimky otvírací doby na příští týden.",
+          "Zjisti, který ceník používá moje pobočka."
+        ]
+      }
+    }
+  }
+}

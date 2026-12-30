@@ -1,0 +1,26 @@
+name: Kontrola pluginu
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  plugin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 -m pip install PyYAML==6.0.2
+      - name: Ověřit strukturu a zvýšení verze
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -eu
+          previous=()
+          if git cat-file -e "$BASE:plugins/sidonio-admin/plugin.json" 2>/dev/null && ! git diff --quiet "$BASE" HEAD -- plugins; then
+            previous+=("$(git show "$BASE:plugins/sidonio-admin/plugin.json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["version"])')")
+          fi
+          python3 nastroje/balicek.py "${previous[@]}"
